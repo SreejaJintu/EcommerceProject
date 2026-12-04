@@ -17,9 +17,10 @@ public class StorefrontProductsController : ControllerBase
 
     // GET: api/StorefrontProducts
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(
+        [FromQuery] PaginationRequestDto pagination)
     {
-        var products = await _service.GetAllAsync();
+        var products = await _service.GetAllAsync(pagination);
         return Ok(products);
     }
 
@@ -53,10 +54,12 @@ public class StorefrontProductsController : ControllerBase
     }
 
     // GET: api/StorefrontProducts/search?keyword=linen
-[HttpGet("search")]
-public async Task<IActionResult> Search([FromQuery] string keyword)
-{
-    var products = await _service.SearchAsync(keyword);
-    return Ok(products);
-}
+    [HttpGet("search")]
+    public async Task<IActionResult> Search(
+        [FromQuery] string keyword,
+        [FromQuery] PaginationRequestDto pagination)
+    {
+        var products = await _service.SearchAsync(keyword, pagination);
+        return Ok(products);
+    }
 }

@@ -168,3 +168,11 @@ C:\Users\sreej\ClothingCommerce\ClothingCommerce.Api\bin\Debug\net10.0\runtimes\
 C:\Users\sreej\ClothingCommerce\ClothingCommerce.Api\bin\Debug\net10.0\CloudinaryDotNet.dll
 C:\Users\sreej\ClothingCommerce\ClothingCommerce.Api\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Users\sreej\ClothingCommerce\ClothingCommerce.Api\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\sreej\ClothingCommerce\ClothingCommerce.Api\obj\Debug\net10.0\ClothingCommerce.Api.sourcelink.json
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\appsettings.Development.json
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\appsettings.json
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\ClothingCommerce.Api.staticwebassets.endpoints.json
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\ClothingCommerce.Api.deps.json
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\ClothingCommerce.Api.runtimeconfig.json
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\ClothingCommerce.Api.dll
+C:\Users\sreej\.copilot\session-state\07e33707-c355-4a99-90e0-61a533272156\files\build\ClothingCommerce.Api.pdb

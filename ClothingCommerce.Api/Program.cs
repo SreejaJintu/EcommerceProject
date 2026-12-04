@@ -80,6 +80,15 @@ builder.Services.AddScoped<ICustomerAddressService, CustomerAddressService>();
 builder.Services.AddScoped<IStorefrontProductRepository, StorefrontProductRepository>();
 builder.Services.AddScoped<IStorefrontProductService, StorefrontProductService>();
 
+
+builder.Services.AddScoped<IStorefrontCategoryRepository, StorefrontCategoryRepository>();
+builder.Services.AddScoped<IStorefrontCategoryService, StorefrontCategoryService>();
+
+
+builder.Services.AddScoped<ICartRepository, CartRepository>();
+builder.Services.AddScoped<ICartService, CartService>();
+
+
 builder.Services.Configure<JwtSettings>(
     builder.Configuration.GetSection("JwtSettings"));
 

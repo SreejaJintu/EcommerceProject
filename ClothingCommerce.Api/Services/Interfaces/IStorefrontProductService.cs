@@ -4,13 +4,17 @@ namespace ClothingCommerce.Api.Services.Interfaces;
 
 public interface IStorefrontProductService
 {
-    Task<List<StorefrontProductResponseDto>> GetAllAsync();
+    Task<PagedResponseDto<StorefrontProductResponseDto>> GetAllAsync(
+        PaginationRequestDto pagination);
 
     Task<StorefrontProductResponseDto?> GetByIdAsync(int productId);
 
     Task<List<StorefrontProductResponseDto>> GetByCategoryAsync(int categoryId);
 
-    Task<List<StorefrontProductResponseDto>> FilterAsync(StorefrontProductFilterDto filter);
+    Task<PagedResponseDto<StorefrontProductResponseDto>> FilterAsync(
+        StorefrontProductFilterDto filter);
 
-    Task<List<StorefrontProductResponseDto>> SearchAsync(string keyword);
+    Task<PagedResponseDto<StorefrontProductResponseDto>> SearchAsync(
+        string keyword,
+        PaginationRequestDto pagination);
 }

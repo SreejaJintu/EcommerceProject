@@ -1,6 +1,6 @@
 namespace ClothingCommerce.Api.DTOs.Storefront;
 
-public class StorefrontProductFilterDto
+public class StorefrontProductFilterDto : PaginationRequestDto
 {
     public int? CategoryId { get; set; }
 

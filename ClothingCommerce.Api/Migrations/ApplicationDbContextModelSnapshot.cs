@@ -46,6 +46,61 @@ namespace ClothingCommerce.Api.Migrations
                     b.ToTable("Brands");
                 });
 
+            modelBuilder.Entity("ClothingCommerce.Api.Models.Cart", b =>
+                {
+                    b.Property<int>("CartId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("CartId");
+
+                    b.HasIndex("CustomerId")
+                        .IsUnique();
+
+                    b.ToTable("Carts");
+                });
+
+            modelBuilder.Entity("ClothingCommerce.Api.Models.CartItem", b =>
+                {
+                    b.Property<int>("CartItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartItemId"));
+
+                    b.Property<DateTime>("AddedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductVariantId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("CartItemId");
+
+                    b.HasIndex("ProductVariantId");
+
+                    b.HasIndex("CartId", "ProductVariantId")
+                        .IsUnique();
+
+                    b.ToTable("CartItems");
+                });
+
             modelBuilder.Entity("ClothingCommerce.Api.Models.Category", b =>
                 {
                     b.Property<int>("CategoryId")
@@ -353,6 +408,36 @@ namespace ClothingCommerce.Api.Migrations
                     b.ToTable("Sizes");
                 });
 
+            modelBuilder.Entity("ClothingCommerce.Api.Models.Cart", b =>
+                {
+                    b.HasOne("ClothingCommerce.Api.Models.Customer", "Customer")
+                        .WithOne()
+                        .HasForeignKey("ClothingCommerce.Api.Models.Cart", "CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("ClothingCommerce.Api.Models.CartItem", b =>
+                {
+                    b.HasOne("ClothingCommerce.Api.Models.Cart", "Cart")
+                        .WithMany("CartItems")
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ClothingCommerce.Api.Models.ProductVariant", "ProductVariant")
+                        .WithMany()
+                        .HasForeignKey("ProductVariantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("ProductVariant");
+                });
+
             modelBuilder.Entity("ClothingCommerce.Api.Models.Category", b =>
                 {
                     b.HasOne("ClothingCommerce.Api.Models.Category", "ParentCategory")
@@ -432,6 +517,11 @@ namespace ClothingCommerce.Api.Migrations
             modelBuilder.Entity("ClothingCommerce.Api.Models.Brand", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("ClothingCommerce.Api.Models.Cart", b =>
+                {
+                    b.Navigation("CartItems");
                 });
 
             modelBuilder.Entity("ClothingCommerce.Api.Models.Category", b =>

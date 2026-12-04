@@ -1,4 +1,5 @@
 using ClothingCommerce.Api.DTOs.Storefront;
+using ClothingCommerce.Api.Exceptions;
 using ClothingCommerce.Api.Repositories.Interfaces;
 using ClothingCommerce.Api.Services.Interfaces;
 
@@ -13,9 +14,11 @@ public class StorefrontProductService : IStorefrontProductService
         _repository = repository;
     }
 
-    public async Task<List<StorefrontProductResponseDto>> GetAllAsync()
+    public async Task<PagedResponseDto<StorefrontProductResponseDto>> GetAllAsync(
+        PaginationRequestDto pagination)
     {
-        return await _repository.GetAllAsync();
+        ValidatePagination(pagination);
+        return await _repository.GetAllAsync(pagination);
     }
 
     public async Task<StorefrontProductResponseDto?> GetByIdAsync(int productId)
@@ -33,19 +36,26 @@ public class StorefrontProductService : IStorefrontProductService
 
         return await _repository.GetByCategoryAsync(categoryId);
     }
-public async Task<List<StorefrontProductResponseDto>> SearchAsync(string keyword)
-{
-    if (string.IsNullOrWhiteSpace(keyword))
-        throw new ArgumentException("Search keyword is required.");
+    public async Task<PagedResponseDto<StorefrontProductResponseDto>> SearchAsync(
+        string keyword,
+        PaginationRequestDto pagination)
+    {
+        ValidatePagination(pagination);
 
-    if (keyword.Trim().Length < 2)
-        throw new ArgumentException("Please enter at least 2 characters.");
+        if (string.IsNullOrWhiteSpace(keyword))
+            throw new ArgumentException("Search keyword is required.");
 
-    return await _repository.SearchAsync(keyword.Trim());
-}
-    public async Task<List<StorefrontProductResponseDto>> FilterAsync(
+        if (keyword.Trim().Length < 2)
+            throw new ArgumentException("Please enter at least 2 characters.");
+
+        return await _repository.SearchAsync(keyword.Trim(), pagination);
+    }
+
+    public async Task<PagedResponseDto<StorefrontProductResponseDto>> FilterAsync(
         StorefrontProductFilterDto filter)
     {
+        ValidatePagination(filter);
+
         if (filter.MinPrice.HasValue && filter.MinPrice.Value < 0)
             throw new ArgumentException("Minimum price cannot be negative.");
 
@@ -77,5 +87,14 @@ public async Task<List<StorefrontProductResponseDto>> SearchAsync(string keyword
         }
 
         return await _repository.FilterAsync(filter);
+    }
+
+    private static void ValidatePagination(PaginationRequestDto pagination)
+    {
+        if (pagination.PageNumber < 1)
+            throw new BadRequestException("Page number must be at least 1.");
+
+        if (pagination.PageSize < 1 || pagination.PageSize > 100)
+            throw new BadRequestException("Page size must be between 1 and 100.");
     }
 }

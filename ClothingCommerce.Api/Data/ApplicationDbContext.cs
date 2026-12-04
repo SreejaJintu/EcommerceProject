@@ -22,6 +22,9 @@ public class ApplicationDbContext : DbContext
     public DbSet<Customer> Customers => Set<Customer>();
 
     public DbSet<CustomerAddress> CustomerAddresses => Set<CustomerAddress>();
+    
+    public DbSet<Cart> Carts => Set<Cart>();
+public DbSet<CartItem> CartItems => Set<CartItem>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -175,6 +178,45 @@ public class ApplicationDbContext : DbContext
         .OnDelete(DeleteBehavior.Cascade);
 
     entity.HasIndex(a => a.CustomerId);
+});
+
+modelBuilder.Entity<Cart>(entity =>
+{
+    entity.HasKey(c => c.CartId);
+
+    // One customer can have only one cart
+    entity.HasOne(c => c.Customer)
+        .WithOne()
+        .HasForeignKey<Cart>(c => c.CustomerId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // Ensure one cart per customer
+    entity.HasIndex(c => c.CustomerId)
+        .IsUnique();
+});
+
+modelBuilder.Entity<CartItem>(entity =>
+{
+    entity.HasKey(ci => ci.CartItemId);
+
+    entity.Property(ci => ci.Quantity)
+        .IsRequired();
+
+    // One cart can contain multiple cart items
+    entity.HasOne(ci => ci.Cart)
+        .WithMany(c => c.CartItems)
+        .HasForeignKey(ci => ci.CartId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // Each cart item references a product variant
+    entity.HasOne(ci => ci.ProductVariant)
+        .WithMany()
+        .HasForeignKey(ci => ci.ProductVariantId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+    // Prevent duplicate variants in the same cart
+    entity.HasIndex(ci => new { ci.CartId, ci.ProductVariantId })
+        .IsUnique();
 });
     }
 }
